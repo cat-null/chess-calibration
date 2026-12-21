@@ -72,6 +72,9 @@ once, at the end, scored with the *s* fitted on the 76 training games alone.
 
 ## Results
 
+![Score against the parameter s. The curve rises to a shallow peak at s = 209 and falls away slowly. Elo's 400 is marked with a dashed line and sits inside the shaded 95% resampling interval of 110 to 600.](figure-1-score-curve.svg)
+![Predicted against actual score for five equal-sized rating-gap bins. The two lines track each other within the expected scatter in four of five bins; in the leftmost bin the actual score sits below the predicted one.](figure-2-calibration.svg)
+
 **Figure 1 — Score against the parameter *s*.** The curve peaks at **209**, but
 is shallow: its 95% interval runs from **110 to 600**, and only **7.2%** of
 resamples put *s* above 400. *What to see: Elo's 400 sits inside the interval but

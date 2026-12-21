@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" aria-labelledby="t d">
+  <title id="t">Predicted against actual score by rating-gap bin</title>
+  <desc id="d">Five bins of equal size. The predicted and actual lines track each other within the expected scatter in four of five bins. The exception is the leftmost bin, mean gap -77, where the actual score of 0.200 sits below the predicted 0.391.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #16202c; }
+    .ax { font-size: 15px; fill: #41505f; }
+    .lbl { font-size: 16px; fill: #16202c; }
+    .key { font-size: 15px; }
+    .note { font-size: 14px; fill: #41505f; }
+  </style>
+  <rect width="720" height="430" fill="#ffffff"/>
+  <line x1="81.59" y1="28" x2="81.59" y2="368" stroke="#c9d1d9" stroke-dasharray="3 3"/>
+  <text class="ax" x="81.59" y="390" text-anchor="middle">-100</text>
+  <line x1="221.41" y1="28" x2="221.41" y2="368" stroke="#c9d1d9" stroke-dasharray="3 3"/>
+  <text class="ax" x="221.41" y="390" text-anchor="middle">-50</text>
+  <line x1="361.23" y1="28" x2="361.23" y2="368" stroke="#c9d1d9" stroke-dasharray="3 3"/>
+  <text class="ax" x="361.23" y="390" text-anchor="middle">0</text>
+  <line x1="501.05" y1="28" x2="501.05" y2="368" stroke="#c9d1d9" stroke-dasharray="3 3"/>
+  <text class="ax" x="501.05" y="390" text-anchor="middle">+50</text>
+  <line x1="640.87" y1="28" x2="640.87" y2="368" stroke="#c9d1d9" stroke-dasharray="3 3"/>
+  <text class="ax" x="640.87" y="390" text-anchor="middle">+100</text>
+  <line x1="76" y1="368" x2="694" y2="368" stroke="#c9d1d9" stroke-dasharray="3 3"/>
+  <text class="ax" x="64" y="373" text-anchor="end">0.00</text>
+  <line x1="76" y1="283" x2="694" y2="283" stroke="#c9d1d9" stroke-dasharray="3 3"/>
+  <text class="ax" x="64" y="288" text-anchor="end">0.25</text>
+  <line x1="76" y1="198" x2="694" y2="198" stroke="#c9d1d9" stroke-dasharray="3 3"/>
+  <text class="ax" x="64" y="203" text-anchor="end">0.50</text>
+  <line x1="76" y1="113" x2="694" y2="113" stroke="#c9d1d9" stroke-dasharray="3 3"/>
+  <text class="ax" x="64" y="118" text-anchor="end">0.75</text>
+  <line x1="76" y1="28" x2="694" y2="28" stroke="#c9d1d9" stroke-dasharray="3 3"/>
+  <text class="ax" x="64" y="33" text-anchor="end">1.00</text>
+  <line x1="76" y1="368" x2="694" y2="368" stroke="#41505f" stroke-width="1.5"/>
+  <line x1="76" y1="28" x2="76" y2="368" stroke="#41505f" stroke-width="1.5"/>
+  <text class="lbl" x="385" y="414" text-anchor="middle">mean rating gap in the bin  (negative = I was the underdog)</text>
+  <text class="lbl" transform="translate(20 198) rotate(-90)" text-anchor="middle">score  (1 = win, ½ = draw, 0 = loss)</text>
+  <line x1="145.91" y1="256.11" x2="145.91" y2="343.89" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <line x1="140.91" y1="256.11" x2="150.91" y2="256.11" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <line x1="140.91" y1="343.89" x2="150.91" y2="343.89" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <line x1="316.49" y1="142.77" x2="316.49" y2="230.56" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <line x1="311.49" y1="142.77" x2="321.49" y2="142.77" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <line x1="311.49" y1="230.56" x2="321.49" y2="230.56" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <line x1="364.03" y1="142.77" x2="364.03" y2="230.56" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <line x1="359.03" y1="142.77" x2="369.03" y2="142.77" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <line x1="359.03" y1="230.56" x2="369.03" y2="230.56" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <line x1="436.73" y1="120.11" x2="436.73" y2="207.89" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <line x1="431.73" y1="120.11" x2="441.73" y2="120.11" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <line x1="431.73" y1="207.89" x2="441.73" y2="207.89" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <line x1="624.09" y1="91.75" x2="624.09" y2="176.75" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <line x1="619.09" y1="91.75" x2="629.09" y2="91.75" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <line x1="619.09" y1="176.75" x2="629.09" y2="176.75" stroke="#a8431f" stroke-width="1.5" opacity="0.65"/>
+  <polyline fill="none" stroke="#1f5fa8" stroke-width="3" points="145.91,234.91 316.49,205.72 364.03,197.48 436.73,184.77 624.09,153.28"/>
+  <circle cx="145.91" cy="234.91" r="5.5" fill="#1f5fa8"/>
+  <circle cx="316.49" cy="205.72" r="5.5" fill="#1f5fa8"/>
+  <circle cx="364.03" cy="197.48" r="5.5" fill="#1f5fa8"/>
+  <circle cx="436.73" cy="184.77" r="5.5" fill="#1f5fa8"/>
+  <circle cx="624.09" cy="153.28" r="5.5" fill="#1f5fa8"/>
+  <polyline fill="none" stroke="#a8431f" stroke-width="3" points="145.91,300 316.49,186.67 364.03,186.67 436.73,164 624.09,134.25"/>
+  <circle cx="145.91" cy="300" r="5.5" fill="#a8431f"/>
+  <circle cx="316.49" cy="186.67" r="5.5" fill="#a8431f"/>
+  <circle cx="364.03" cy="186.67" r="5.5" fill="#a8431f"/>
+  <circle cx="436.73" cy="164" r="5.5" fill="#a8431f"/>
+  <circle cx="624.09" cy="134.25" r="5.5" fill="#a8431f"/>
+  <rect x="82" y="32" width="268" height="62" fill="#ffffff" fill-opacity="0.88" stroke="#c9d1d9"/>
+  <line x1="90" y1="46" x2="116" y2="46" stroke="#1f5fa8" stroke-width="3"/>
+  <text class="key" x="124" y="51">predicted by Elo&#8217;s s = 400</text>
+  <line x1="90" y1="70" x2="116" y2="70" stroke="#a8431f" stroke-width="3"/>
+  <text class="key" x="124" y="75">what I actually scored</text>
+  <text class="note" x="90" y="94">bars: scatter expected from each bin&#8217;s size alone</text>
+
+</svg>
