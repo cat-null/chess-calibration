@@ -129,9 +129,9 @@ const train = games.slice(0, splitAt);
 const locked = games.slice(splitAt);
 
 mkdirSync('data', {recursive: true});
-writeFileSync(join('data', 'games-rapid.json'), JSON.stringify(games, null, 0));
-writeFileSync(join('app', 'games-train.json'), JSON.stringify(train, null, 0));
-writeFileSync(join('app', 'games-locked.json'), JSON.stringify(locked, null, 0));
+writeFileSync(join('data', 'games-rapid.json'), JSON.stringify(games, null, 2));
+writeFileSync(join('app', 'games-train.json'), JSON.stringify(train, null, 2));
+writeFileSync(join('app', 'games-locked.json'), JSON.stringify(locked, null, 2));
 
 // Counts only. Nothing here says how the games turned out.
 console.log(`rapid games seen:        ${seenRapid}`);
