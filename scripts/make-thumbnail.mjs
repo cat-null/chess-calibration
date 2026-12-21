@@ -109,7 +109,7 @@ ${board}
 <text x="${C.x}" y="${C.y - 24}" font-size="22" font-weight="600" fill="${ACTUAL}">&#9679;&#160; what I actually scored</text>
 ${chart}
 
-<text x="66" y="676" font-size="20" fill="${SOFT}">Kyl Justin &#8220;Jiro&#8221; Perez &#183; Probability for AI, Fall 2026 &#183; 146 rated rapid games, one parameter, one locked test set</text>
+<text x="66" y="676" font-size="20" fill="${SOFT}">Kyl Justin Perez &#183; Probability for AI, Fall 2026 &#183; 146 rated rapid games, one parameter, one locked test set</text>
 </g>
 </svg>
 `;
