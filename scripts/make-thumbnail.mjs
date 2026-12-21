@@ -58,31 +58,59 @@ chart += `<text x="${C.x}" y="${C.y + C.h + 34}" font-size="21" fill="${SOFT}">u
 chart += `<text x="${C.x + C.w}" y="${C.y + C.h + 34}" text-anchor="end" font-size="21" fill="${SOFT}">favourite</text>`;
 chart += `<text x="${C.x + C.w / 2}" y="${C.y + C.h + 34}" text-anchor="middle" font-size="21" fill="${SOFT}">rating gap</text>`;
 
+// A faint chessboard motif, placed in the empty top-right corner rather than
+// behind the chart: texture under data makes the lines harder to read and buys
+// nothing. Only the dark squares are drawn.
+let board = '';
+const SQ = 44;
+for (let r = 0; r < 4; r++) {
+  for (let c = 0; c < 8; c++) {
+    if ((r + c) % 2 === 0) continue;
+    board += `<rect x="${884 + c * SQ}" y="${44 + r * SQ}" width="${SQ}" height="${SQ}" fill="${PREDICTED}" opacity="0.08"/>`;
+  }
+}
+
+// The sigmoid the whole project is about, drawn small as a motif. Elo's own
+// curve: sigma(ln10 * gap / 400) across a +/-600 point gap.
+const curveW = 190, curveH = 74, curveX = 66, curveY = 212;
+let sig = '';
+for (let i = 0; i <= 60; i++) {
+  const gap = -600 + (1200 * i) / 60;
+  const p = 1 / (1 + Math.exp((-Math.log(10) * gap) / 400));
+  sig += `${n2(curveX + (i / 60) * curveW)},${n2(curveY + curveH - p * curveH)} `;
+}
+
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="title desc">
 <title id="title">Is my Chess.com rapid rating calibrated against me?</title>
-<desc id="desc">A chart comparing what my Chess.com rating predicted I would score against what I actually scored, across five rating-gap bins. The two lines track each other closely. On a locked test set of 29 games the model predicted ${(locked.predictedMeanScore * 100).toFixed(1)} percent and I scored ${(locked.actualMeanScore * 100).toFixed(1)} percent.</desc>
+<desc id="desc">A chess knight and queen beside a logistic curve, over a faint chessboard, with a chart comparing what my Chess.com rating predicted I would score against what I actually scored. On a locked test set of 29 games the model predicted ${(locked.predictedMeanScore * 100).toFixed(1)} percent and I scored ${(locked.actualMeanScore * 100).toFixed(1)} percent.</desc>
 <rect width="${W}" height="${H}" fill="${PAPER}"/>
 <rect x="0" y="0" width="14" height="${H}" fill="${PREDICTED}"/>
-
-<text x="66" y="118" font-family="Segoe UI, system-ui, sans-serif" font-size="54" font-weight="700" fill="${INK}">Is my chess rating</text>
-<text x="66" y="180" font-family="Segoe UI, system-ui, sans-serif" font-size="54" font-weight="700" fill="${INK}">calibrated against me?</text>
-<text x="66" y="232" font-family="Segoe UI, system-ui, sans-serif" font-size="25" fill="${SOFT}">When the rating gap says I should score 60%, do I actually score 60%?</text>
-
-<text x="66" y="330" font-family="Segoe UI, system-ui, sans-serif" font-size="27" fill="${SOFT}">On 29 games the model never saw:</text>
-<text x="66" y="404" font-family="Segoe UI, system-ui, sans-serif" font-size="62" font-weight="700" fill="${PREDICTED}">${(locked.predictedMeanScore * 100).toFixed(1)}%</text>
-<text x="252" y="404" font-family="Segoe UI, system-ui, sans-serif" font-size="27" fill="${SOFT}">predicted</text>
-<text x="66" y="482" font-family="Segoe UI, system-ui, sans-serif" font-size="62" font-weight="700" fill="${ACTUAL}">${(locked.actualMeanScore * 100).toFixed(1)}%</text>
-<text x="252" y="482" font-family="Segoe UI, system-ui, sans-serif" font-size="27" fill="${SOFT}">actually scored</text>
-<text x="66" y="556" font-family="Segoe UI, system-ui, sans-serif" font-size="31" font-weight="600" fill="${INK}">About calibrated &#8212; and Elo&#8217;s 400</text>
-<text x="66" y="594" font-family="Segoe UI, system-ui, sans-serif" font-size="31" font-weight="600" fill="${INK}">fits me fine.</text>
+${board}
 
 <g font-family="Segoe UI, system-ui, sans-serif">
-<text x="${C.x}" y="${C.y - 58}" font-size="23" font-weight="600" fill="${PREDICTED}">&#9679;&#160; what the rating predicted</text>
-<text x="${C.x}" y="${C.y - 24}" font-size="23" font-weight="600" fill="${ACTUAL}">&#9679;&#160; what I actually scored</text>
-${chart}
-</g>
+<text x="66" y="104" font-size="52" font-weight="700" fill="${INK}">Is my chess rating</text>
+<text x="66" y="162" font-size="52" font-weight="700" fill="${INK}">calibrated against me?</text>
 
-<text x="66" y="672" font-family="Segoe UI, system-ui, sans-serif" font-size="21" fill="${SOFT}">Kyl Justin &#8220;Jiro&#8221; Perez &#183; Probability for AI, Fall 2026 &#183; 146 rated rapid games, one parameter, one locked test set</text>
+<text x="300" y="266" font-size="78" fill="${PREDICTED}" opacity="0.92">&#9822;</text>
+<text x="372" y="266" font-size="78" fill="${ACTUAL}" opacity="0.92">&#9819;</text>
+<polyline fill="none" stroke="${ACTUAL}" stroke-width="4" points="${sig}"/>
+<line x1="${curveX}" y1="${curveY + curveH}" x2="${curveX + curveW}" y2="${curveY + curveH}" stroke="${RULE}" stroke-width="2"/>
+<text x="${curveX}" y="${curveY + curveH + 26}" font-size="19" fill="${SOFT}">P(win) = &#963;( ln10 &#215; gap / s )</text>
+
+<text x="66" y="372" font-size="26" fill="${SOFT}">On 29 games the model never saw:</text>
+<text x="66" y="444" font-size="60" font-weight="700" fill="${PREDICTED}">${(locked.predictedMeanScore * 100).toFixed(1)}%</text>
+<text x="246" y="444" font-size="26" fill="${SOFT}">predicted</text>
+<text x="66" y="518" font-size="60" font-weight="700" fill="${ACTUAL}">${(locked.actualMeanScore * 100).toFixed(1)}%</text>
+<text x="246" y="518" font-size="26" fill="${SOFT}">actually scored</text>
+<text x="66" y="582" font-size="30" font-weight="600" fill="${INK}">About calibrated &#8212; and Elo&#8217;s 400</text>
+<text x="66" y="620" font-size="30" font-weight="600" fill="${INK}">fits me fine.</text>
+
+<text x="${C.x}" y="${C.y - 58}" font-size="22" font-weight="600" fill="${PREDICTED}">&#9679;&#160; what the rating predicted</text>
+<text x="${C.x}" y="${C.y - 24}" font-size="22" font-weight="600" fill="${ACTUAL}">&#9679;&#160; what I actually scored</text>
+${chart}
+
+<text x="66" y="676" font-size="20" fill="${SOFT}">Kyl Justin &#8220;Jiro&#8221; Perez &#183; Probability for AI, Fall 2026 &#183; 146 rated rapid games, one parameter, one locked test set</text>
+</g>
 </svg>
 `;
 
