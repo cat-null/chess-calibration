@@ -1,6 +1,6 @@
 # Is my Chess.com rapid rating calibrated against me?
 
-Kyl Justin "Jiro" Perez · Probability for AI, Fall 2026
+Kyl Justin Perez · Probability for AI, Fall 2026
 
 ## The question
 
