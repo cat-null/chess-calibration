@@ -96,7 +96,26 @@ from −0.186 to +0.179.
 
 ## How sure are you?
 
-*(Jiro — rewrite this section in your own words before submitting.)*
+> **JIRO — WRITE THIS SECTION. Delete this block when you do.** Four or five
+> sentences in your own voice. It does not need to be polished; it needs to be
+> yours. The facts to write from:
+>
+> - My rating is about calibrated against me, and Elo's 400 fits fine.
+> - I was wrong twice. I guessed I'd score **less** than predicted (70% sure) and
+>   scored almost exactly what was predicted. I guessed *s* was **above 400**
+>   (60% sure); the fit says 209, and only 7.2% of resamples put it above 400.
+> - The optional guess I added as an afterthought — calibrated as both favourite
+>   and underdog — is the one that held up.
+> - What limits my confidence is **range**, not just count: the rating gaps only
+>   run −132 to +154, so *s* could be anywhere from 110 to 600. The *s* = 209
+>   estimate also leans on 15 underdog games, about 1.6 standard errors out.
+> - What would change my mind: a few hundred more games, including some against
+>   much stronger and much weaker opponents.
+
+<!--
+FALLBACK ONLY - this is the agent's draft, kept in case there is no time to
+write the section above. It is not in Jiro's voice, so prefer his own words.
+Everything between these markers is stripped before the PDF is rendered.
 
 As far as these games can tell, my rapid rating is **about calibrated** against
 me, and Elo's 400 fits me fine.
@@ -120,6 +139,7 @@ weaker opponents.
 The honest summary is that I set out to catch my rating being wrong about me, and
 instead caught myself being wrong about my rating — twice in the guess, and twice
 more in how I read the data.
+-->
 
 ## Sources
 
