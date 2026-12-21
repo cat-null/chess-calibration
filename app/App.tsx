@@ -30,6 +30,7 @@ import {
 } from './model';
 import trainData from './games-train.json';
 import stats from './stats-uncertainty.json';
+import locked from './stats-locked.json';
 import './app.css';
 
 const train = trainData as unknown as Game[];
@@ -268,18 +269,79 @@ export default function App() {
       </div>
 
       <h2>The locked test set</h2>
-      <div className="sealed">
-        <p>
-          <strong>Still sealed.</strong> Before any analysis, the newest 20% of my games by date
-          &mdash; 29 games, played between 2026-12-11 and 2026-12-20 &mdash; were split off and set
-          aside. Nothing above has been fitted, tuned or even looked at on those games, and no result
-          has been computed from them yet.
-        </p>
-        <p>
-          They get opened once, at the end, to check whether the answer holds on games the model
-          never saw.
-        </p>
+      <p>
+        Before any analysis, the newest 20% of my games by date &mdash; {locked.lockedGames} games
+        played between {locked.from} and {locked.to} &mdash; were split off and set aside. Nothing
+        above was fitted, tuned or even looked at on them. They were opened once, on{' '}
+        {locked.openedOn}, using the s = {locked.fittedSFromTraining} fitted on the training games
+        alone.
+      </p>
+      <div className="card">
+        <div className="readout">
+          <div>
+            <span className="big">{pct(locked.predictedMeanScore)}</span>
+            <span className="tag">predicted on games never seen</span>
+          </div>
+          <div>
+            <span className="big">{pct(locked.actualMeanScore)}</span>
+            <span className="tag">what I actually scored</span>
+          </div>
+          <div>
+            <span className="big">{signed(locked.difference)}</span>
+            <span className="tag">difference</span>
+          </div>
+        </div>
       </div>
+      <p>
+        The model predicted {pct(locked.predictedMeanScore)} and I scored{' '}
+        {pct(locked.actualMeanScore)} &mdash; a miss of about one percentage point on games it had
+        never seen. That is the single strongest piece of evidence on this page, because the
+        parameter was never refitted here.
+      </p>
+      <p>
+        It is also weak evidence, and it would be dishonest to pretend otherwise. With{' '}
+        {locked.lockedGames} games, resampling puts that difference anywhere from{' '}
+        {signed(locked.differenceLow)} to {signed(locked.differenceHigh)}, and{' '}
+        {pct(locked.shareOfResamplesBelowZero)} of resamples put it below zero. The test agrees with
+        &ldquo;calibrated&rdquo;; it could not have ruled out much else.
+      </p>
+
+      <table>
+        <caption>
+          The test games in three bins rather than five &mdash; {locked.lockedGames} games split five
+          ways would leave about six per bin, and a mean of six scores says almost nothing.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Rating gap</th>
+            <th scope="col">Games</th>
+            <th scope="col">Predicted</th>
+            <th scope="col">Actual</th>
+            <th scope="col">Difference</th>
+          </tr>
+        </thead>
+        <tbody>
+          {locked.binRows.map(row => (
+            <tr key={row.label}>
+              <th scope="row">{row.label}</th>
+              <td className="num">{row.n}</td>
+              <td className="num">{row.predicted.toFixed(3)}</td>
+              <td className="num">{row.actual.toFixed(3)}</td>
+              <td className="num">{signed(row.actual - row.predicted)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="chart-note">
+        The bins scatter much more than the training ones did &mdash; an average gap of{' '}
+        {locked.averageGap.toFixed(3)} against {avgGap.toFixed(3)} on training. The last row looks
+        alarming: as the favourite I scored {locked.binRows[2].actual.toFixed(2)} where{' '}
+        {locked.binRows[2].predicted.toFixed(2)} was predicted. But ten games carry a standard error
+        of about 0.16, so that is roughly two standard errors on a bin produced by cutting{' '}
+        {locked.lockedGames} games into thirds. Across all three bins the differences cancel to{' '}
+        {signed(locked.signedGap)}, which is what noise looks like. I read it as scatter, not as a
+        finding.
+      </p>
 
       <h2>So, is it calibrated?</h2>
       <p className="answer">
@@ -292,6 +354,12 @@ export default function App() {
         is the right direction to be wrong in, but it is not a finding: resampling my games puts that
         lean anywhere from {signed(stats.signedGapLow)} to {signed(stats.signedGapHigh)}, and{' '}
         {pct(stats.shareOfResamplesBelowZero)} of resamples put it below zero altogether.
+      </p>
+      <p>
+        The locked games back this up as far as they can. On {locked.lockedGames} games the model
+        had never seen, it predicted {pct(locked.predictedMeanScore)} and I scored{' '}
+        {pct(locked.actualMeanScore)}. The lean towards being underrated did not survive into the
+        test, which is itself a small argument that it was never there.
       </p>
 
       <h3>How sure am I?</h3>

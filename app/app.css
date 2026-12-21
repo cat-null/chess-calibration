@@ -50,14 +50,6 @@ p, li { font-size: 17px; }
   margin: 20px 0;
 }
 
-.sealed {
-  background: var(--seal-bg);
-  border: 2px dashed var(--rule);
-  border-radius: 8px;
-  padding: 18px;
-  margin: 16px 0;
-}
-
 .formula {
   font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
   font-size: 17px;
