@@ -159,9 +159,9 @@ const olderThanLocked = games.slice(0, splitAt);
 const train = olderThanLocked.filter(game => game.date >= TRAINING_FROM);
 
 mkdirSync('data', {recursive: true});
-writeFileSync(join('data', 'games-rapid.json'), JSON.stringify(games, null, 2));
-writeFileSync(join('app', 'games-train.json'), JSON.stringify(train, null, 2));
-writeFileSync(join('app', 'games-locked.json'), JSON.stringify(locked, null, 2));
+writeFileSync(join('data', 'games-rapid.json'), JSON.stringify(games, null, 2) + '\n');
+writeFileSync(join('app', 'games-train.json'), JSON.stringify(train, null, 2) + '\n');
+writeFileSync(join('app', 'games-locked.json'), JSON.stringify(locked, null, 2) + '\n');
 
 // Counts only. Nothing here says how the games turned out.
 console.log(`rapid games seen:        ${seenRapid}`);
