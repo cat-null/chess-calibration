@@ -35,6 +35,12 @@ code, the data work and the drafting.
 - **How to repair the opponent's rating**: assume their rating moved by as much as
   mine, rather than fetching every opponent's history for exact figures. I took
   the approximation knowingly, to fit the deadline.
+- **Where the training data starts**: February 2026, after my rating settled,
+  chosen over keeping all 117 games or cutting at January. Claude pointed out that
+  the January cutoff returns s = 403 — almost exactly Elo's 400 — and that this was
+  the *worst* reason to choose it, since picking a cutoff for the answer it gives is
+  how results get invalidated. I took the February cutoff on the rating-deviation
+  argument alone, and accepted dropping 41 games for it.
 - **The headline**: "about calibrated, and Elo's 400 fits me fine", chosen over
   leading with the small lean towards being underrated, and over leading with the
   uncertainty itself.
@@ -52,10 +58,17 @@ code, the data work and the drafting.
   reporting it, worked out that the archive's rating field is the rating *after*
   the game, and confirmed it against the API's stats endpoint. It then proposed the
   reconstruction that fixed it. I would have shipped the broken version.
+- **Caught its own error, too.** Claude first told me the rating changes ran "1 to
+  13 points", which made the repair look safer than it was. It had truncated the
+  list of values when printing it. When a pretty-printed data file showed a game
+  with a 167-point change, it said so plainly, measured the real distribution, and
+  worked out that the repair breaks down while an account is new — which is what
+  led to the February cutoff above.
 - Pointed out, before I saw any result, that my rating climbed 1165 → 1740 over
-  the period and that improving players are systematically underrated — which is
-  the opposite of what I had guessed, and is the likeliest explanation for the
-  small lean that remained.
+  the whole history and that improving players are systematically underrated. That
+  turned out not to apply to the final training set: once the provisional era was
+  cut, my rating only moves between 1641 and 1740, so the confound is gone rather
+  than merely allowed for.
 - Computed the bootstrap intervals that show my guess about `s` was effectively a
   coin flip rather than wrong.
 

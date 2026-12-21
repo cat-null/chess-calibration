@@ -127,9 +127,21 @@ export default function App() {
           The fix: my rating before a game is the rating recorded for my previous game, which is
           exact because every rated rapid game is in the list. My opponent&rsquo;s is their recorded
           rating plus whatever I gained, which assumes their rating moved by as much as mine did.
-          That is approximate &mdash; Glicko is not exactly zero-sum &mdash; but the changes here are
-          1 to 13 points, which is small next to the gaps being compared. Every number below uses the
-          repaired ratings.
+        </p>
+        <p>
+          That assumption has a limit, and it caught me out a second time. It only holds when both
+          players&rsquo; ratings move by similar amounts. While my account was new my rating swung in
+          big jumps &mdash; up to 167 points in one game &mdash; while an established opponent moved
+          only a few, so applying my change to them invented ratings they never had. In the worst
+          case it pushed an opponent from 1143 to 1310 when their real rating was nearer 1151.
+        </p>
+        <p>
+          So the training games start at February 2026, after which no game moves more than 16
+          points. The cutoff is by <em>date</em> on purpose, never by the size of the rating change:
+          a surprising result moves the rating more, so dropping big-change games would quietly drop
+          upsets and bias everything towards looking calibrated. The locked test set is not filtered
+          &mdash; all of its games are from December 2026, where the assumption already holds, and
+          leaving it alone keeps the sealed set exactly as it was split.
         </p>
       </div>
 
@@ -161,12 +173,17 @@ export default function App() {
         </ResponsiveContainer>
       </div>
       <p className="chart-note">
-        The peak sits at <strong>s = {fitted}</strong>, close to Elo&rsquo;s 400. But the curve is
-        almost flat: moving from 400 to {fitted} improves the score by only{' '}
-        {stats.scoreGainOverElo.toFixed(4)} log<sub>10</sub> units over {train.length} games.
-        Resampling those games puts s anywhere between {stats.fittedSLow} and {stats.fittedSHigh},
-        and {pct(stats.shareOfResamplesAbove400)} of resamples land above 400. My games simply
-        cannot tell 360 from 400.
+        The peak sits at <strong>s = {fitted}</strong>, <em>below</em> Elo&rsquo;s 400 &mdash; which
+        would mean rating gaps separate my results a little more sharply than Elo assumes, with
+        fewer upsets rather than more. That is the opposite of what I guessed.
+      </p>
+      <p className="chart-note">
+        But the peak is shallow. Moving from 400 to {fitted} gains{' '}
+        {stats.scoreGainOverElo.toFixed(3)} log<sub>10</sub> units across {train.length} games, and
+        resampling those games puts s anywhere between {stats.fittedSLow} and {stats.fittedSHigh}
+        &mdash; an interval that still contains 400. Only{' '}
+        {pct(stats.shareOfResamplesAbove400)} of resamples land above 400, so the lean below it is
+        the one thing on this chart that points anywhere; the value itself is not pinned down.
       </p>
 
       <h2>Predicted against actual, by rating gap</h2>
@@ -230,7 +247,10 @@ export default function App() {
       </table>
       <p className="chart-note">
         <strong>Average gap: {avgGap.toFixed(3)}.</strong> Taking the sign into account it is{' '}
-        {signed(leaning)}, meaning I scored a little <em>above</em> what the rating predicted.
+        {signed(leaning)}: the bins cancel almost exactly, so there is no systematic lean in either
+        direction. The one bin that misses badly is the leftmost, where as a heavy underdog I scored{' '}
+        {bins[0].actual.toFixed(3)} against a predicted {bins[0].predicted.toFixed(3)} &mdash; and it
+        is {bins[0].n} games.
       </p>
 
       <h2>Try a rating gap yourself</h2>
@@ -350,10 +370,10 @@ export default function App() {
       </p>
       <p>
         I scored {stats.actualMeanScore.toFixed(3)} on average where the rating predicted{' '}
-        {stats.predictedMeanScore.toFixed(3)}, a lean of {signed(stats.difference)} in my favour. It
-        is the right direction to be wrong in, but it is not a finding: resampling my games puts that
-        lean anywhere from {signed(stats.signedGapLow)} to {signed(stats.signedGapHigh)}, and{' '}
-        {pct(stats.shareOfResamplesBelowZero)} of resamples put it below zero altogether.
+        {stats.predictedMeanScore.toFixed(3)} &mdash; a lean of {signed(stats.difference)}, which is
+        essentially zero. Resampling my games puts it anywhere from {signed(stats.signedGapLow)} to{' '}
+        {signed(stats.signedGapHigh)}, with {pct(stats.shareOfResamplesBelowZero)} of resamples
+        falling below zero: as close to a coin flip about the direction as you could ask for.
       </p>
       <p>
         The locked games back this up as far as they can. On {locked.lockedGames} games the model
@@ -365,24 +385,30 @@ export default function App() {
       <h3>How sure am I?</h3>
       <ul>
         <li>
-          <strong>I was wrong about the direction.</strong> I was 70% sure I scored{' '}
-          <em>less</em> than predicted. I scored more, though not by enough to be certain of even
-          that.
+          <strong>I was wrong about the direction.</strong> I was 70% sure I scored <em>less</em>{' '}
+          than predicted. I scored almost exactly what was predicted &mdash; a lean of{' '}
+          {signed(stats.difference)}, which is as close to nothing as this many games can measure.
         </li>
         <li>
-          <strong>My guess about s was a coin flip.</strong> I was 60% sure it was above 400. The
-          best fit is {fitted}, but {pct(stats.shareOfResamplesAbove400)} of resamples say above 400,
-          so the data does not settle it either way.
+          <strong>I was wrong about s too, and this time clearly.</strong> I was 60% sure it was
+          above 400. The best fit is {fitted}, and only{' '}
+          {pct(stats.shareOfResamplesAbove400)} of resamples put it above 400. If anything my rating
+          separates me from my opponents <em>more</em> sharply than Elo&rsquo;s 400 assumes, not
+          less. That said, {fitted} rests largely on {bins[0].n} games as a heavy underdog, where I
+          scored {bins[0].actual.toFixed(2)} against a predicted {bins[0].predicted.toFixed(2)} -
+          about 1.6 standard errors, so I would not lean on it.
         </li>
         <li>
           <strong>My throwaway guess was the best one.</strong> I added &ldquo;calibrated as both
           favourite and underdog&rdquo; as an afterthought, and it is the one the data supports.
         </li>
         <li>
-          <strong>What would change my mind:</strong> more games. {train.length} is few, and my
-          rating climbed from about 1165 to 1740 across them. A player improving that fast is
-          underrated for much of the period, which is a plausible cause of the small lean &mdash; and
-          it is testable by splitting on date once there are enough games to do it.
+          <strong>What would change my mind:</strong> more games, and a wider spread of opponents.
+          {' '}{train.length} games is few, and because they all sit in a settled stretch of my
+          rating history the gaps run only from &minus;132 to +154. There is simply not much range
+          there from which to pin down s &mdash; its interval runs from {stats.fittedSLow} to{' '}
+          {stats.fittedSHigh}. A few hundred more games, including some against much stronger and
+          much weaker opponents, would settle it.
         </li>
       </ul>
 

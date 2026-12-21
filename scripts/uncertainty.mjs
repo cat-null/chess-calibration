@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Measures how much 117 games actually pin down, and writes the answer to
-// app/stats-uncertainty.json for the page to cite.
+// Measures how much the training games actually pin down, and writes the answer
+// to app/stats-uncertainty.json for the page to cite.
 //
 // The page can't do this itself: a bootstrap re-fits s thousands of times, and
 // each fit climbs a grid ~3000 points wide. That is fine in a script and far too

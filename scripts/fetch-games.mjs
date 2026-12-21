@@ -33,12 +33,38 @@
 // The first game is dropped: it has no predecessor, so its pre-game rating is
 // unknown.
 //
+// WHY THE CUTOFF EXISTS
+// ---------------------
+// The symmetric-change assumption only holds when both players' rating
+// deviations are similar. While this account was new its deviation was high, so
+// its rating moved in big jumps - up to 167 points in a single game - while an
+// established opponent moved only a few. Applying my change to them then invents
+// a rating they never had: in the worst case here it pushed an opponent from
+// 1143 to 1310, when their true rating was probably around 1151.
+//
+// The high-deviation era ends cleanly. From 2026-02 onward no game moves more
+// than 16 points, so training games are taken from that date on.
+//
+// The cutoff is by DATE, deliberately, and not by the size of the rating change.
+// Change size is correlated with the result - a surprising result moves the
+// rating more, and games with changes over 20 points scored 0.650 against 0.527
+// for small-change games - so dropping big-change games would quietly drop
+// upsets and bias everything towards looking calibrated. A date is independent
+// of how any game turned out.
+//
+// The locked test set is NOT filtered. Every one of its games is from December
+// 2026, where the largest change is 16 points, so the assumption already holds
+// there. Leaving it untouched also keeps the sealed set exactly as it was split.
+//
 // Usage: node scripts/fetch-games.mjs [username]
 import {writeFileSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 
 const USER = (process.argv[2] ?? '9rayl1n3').toLowerCase();
 const LOCKED_FRACTION = 0.2;
+
+// Training games must start here. See WHY THE CUTOFF EXISTS below.
+const TRAINING_FROM = '2026-02-01';
 
 // Chess.com asks for a descriptive User-Agent so they can contact you.
 const HEADERS = {
@@ -123,10 +149,14 @@ for (let i = 1; i < raw.length; i++) {
   });
 }
 
+// The split itself is unchanged: the newest 20% by date, decided before any
+// analysis. The cutoff is applied only to the training side, so the sealed set
+// stays exactly the games it was always going to be.
 const lockedCount = Math.max(1, Math.round(games.length * LOCKED_FRACTION));
 const splitAt = games.length - lockedCount;
-const train = games.slice(0, splitAt);
 const locked = games.slice(splitAt);
+const olderThanLocked = games.slice(0, splitAt);
+const train = olderThanLocked.filter(game => game.date >= TRAINING_FROM);
 
 mkdirSync('data', {recursive: true});
 writeFileSync(join('data', 'games-rapid.json'), JSON.stringify(games, null, 2));
@@ -138,4 +168,5 @@ console.log(`rapid games seen:        ${seenRapid}`);
 console.log(`rated, standard chess:   ${raw.length}`);
 console.log(`with pre-game ratings:   ${games.length}  (first game dropped: no predecessor)`);
 console.log(`  training set:          ${train.length}  (${train[0]?.date} to ${train.at(-1)?.date})`);
+console.log(`    dropped before ${TRAINING_FROM}: ${olderThanLocked.length - train.length}  (rating still provisional)`);
 console.log(`  locked test set:       ${locked.length}  (${locked[0]?.date} to ${locked.at(-1)?.date})`);

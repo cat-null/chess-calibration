@@ -3,37 +3,37 @@
   "lockedGames": 29,
   "from": "2026-12-11",
   "to": "2026-12-20",
-  "fittedSFromTraining": 360,
+  "fittedSFromTraining": 209,
   "actualMeanScore": 0.4828,
-  "predictedMeanScore": 0.4938,
+  "predictedMeanScore": 0.495,
   "predictedMeanScoreElo": 0.4939,
-  "difference": -0.011,
-  "differenceLow": -0.1845,
-  "differenceHigh": 0.1747,
-  "shareOfResamplesBelowZero": 0.534,
+  "difference": -0.0123,
+  "differenceLow": -0.186,
+  "differenceHigh": 0.1791,
+  "shareOfResamplesBelowZero": 0.536,
   "bins": 3,
-  "averageGap": 0.2159,
-  "signedGap": -0.0036,
+  "averageGap": 0.2459,
+  "signedGap": -0.0034,
   "binRows": [
     {
       "label": "-339 to -13",
       "n": 9,
       "meanGap": -76,
-      "predicted": 0.3986,
+      "predicted": 0.3575,
       "actual": 0.6111
     },
     {
       "label": "-7 to 1",
       "n": 10,
       "meanGap": -4,
-      "predicted": 0.4941,
+      "predicted": 0.4898,
       "actual": 0.6
     },
     {
       "label": "7 to 187",
       "n": 10,
       "meanGap": 53,
-      "predicted": 0.5792,
+      "predicted": 0.624,
       "actual": 0.25
     }
   ]
