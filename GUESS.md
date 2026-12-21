@@ -26,5 +26,12 @@ I'm **60%** sure.
 
 ## Optional third guess: favourite vs underdog
 
-No prediction made. This part of the template is optional and Jiro chose not to
-guess here, so there is nothing to score against at the end.
+When I'm the higher-rated player, I think the ratings are **calibrated** about me.
+When I'm the lower-rated player, I think they are **calibrated** about me.
+
+Confidence: _(not stated)_
+
+Added at ~13:25 Manila time, after the games were fetched but before any model was
+fitted and before any result was computed or shown. What Jiro had seen at that point
+was only the count of games (147), the range of rating gaps, the White/Black split and
+his own rating range — none of which says how any game turned out.
