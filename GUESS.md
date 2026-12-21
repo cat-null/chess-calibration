@@ -2,7 +2,7 @@
 
 Date and time written: Monday, 21 December 2026, ~13:00 Manila time (UTC+8).
 
-Written by Jiro before any game results were fetched. The only thing retrieved
+I wrote this before any game results were fetched. The only thing retrieved
 from the Chess.com API beforehand was the list of monthly archive URLs, which
 says nothing about how any game turned out.
 
@@ -32,6 +32,6 @@ When I'm the lower-rated player, I think they are **calibrated** about me.
 Confidence: _(not stated)_
 
 Added at ~13:25 Manila time, after the games were fetched but before any model was
-fitted and before any result was computed or shown. What Jiro had seen at that point
+fitted and before any result was computed or shown. What I had seen at that point
 was only the count of games (147), the range of rating gaps, the White/Black split and
 his own rating range — none of which says how any game turned out.

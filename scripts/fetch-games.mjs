@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fetches Jiro's rapid games from the Chess.com Published-Data API, reconstructs
+// Fetches my rapid games from the Chess.com Published-Data API, reconstructs
 // the ratings as they stood BEFORE each game, and splits the games into a
 // training set and a locked test set (the newest 20% by date).
 //

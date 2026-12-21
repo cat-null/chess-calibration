@@ -36,7 +36,7 @@ reports before claiming done.** It is the course's own checker, copied in.
 ## The locked test set
 
 `app/games-locked.json` is the newest 20% of games by date, split before any
-analysis. **Never read, summarise, print or fit on it** until Jiro explicitly says
+analysis. **Never read, summarise, print or fit on it** until you explicitly say
 to open it — once, at the end. Fit and tune only on `app/games-train.json`.
 
 ## Course vocabulary (use these words, they are graded on)
@@ -48,12 +48,12 @@ to open it — once, at the end. Fit and tune only on `app/games-train.json`.
 - A draw counts as half a win and half a loss: it contributes
   `0.5·log₁₀ σ(·) + 0.5·log₁₀(1 − σ(·))`.
 
-## Jiro makes the calls
+## You make the calls
 
 The question, the guess, the model's story and parameters, what to lock away, and what
-the results mean are his decisions. Offer two or three options with one line each and
-let him pick. Never invent data; label anything simulated as "simulated". Log what the
-agent did and what Jiro decided in `AI-NOTES.md`, and cite every source in `SOURCES.md`
+the results mean are your decisions. Offer two or three options with one line each and
+let me pick. Never invent data; label anything simulated as "simulated". Log what the
+agent did and what you decided in `AI-NOTES.md`, and cite every source in `SOURCES.md`
 *and* on the page itself.
 
 ## `pai-chess-calibration/`

@@ -48,6 +48,9 @@ function inline(text, dir) {
 }
 
 function toHtml(md, dir) {
+  // HTML comments are dropped before anything else, so a draft can be parked in
+  // the Markdown without reaching the page.
+  md = md.replace(/<!--[\s\S]*?-->/g, '');
   // Block structure is resolved FIRST and inline formatting applied to whole
   // paragraphs afterwards. Doing it the other way round breaks any emphasis that
   // happens to wrap across a source line, and leaves the asterisks visible.
