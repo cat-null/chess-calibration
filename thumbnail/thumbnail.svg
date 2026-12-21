@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc">
+<title id="title">Is my Chess.com rapid rating calibrated against me?</title>
+<desc id="desc">A chess knight and queen beside a logistic curve, over a faint chessboard, with a chart comparing what my Chess.com rating predicted I would score against what I actually scored. On a locked test set of 29 games the model predicted 49.5 percent and I scored 48.3 percent.</desc>
+<rect width="1280" height="720" fill="#fbfbfa"/>
+<rect x="0" y="0" width="14" height="720" fill="#1f5fa8"/>
+<rect x="928" y="44" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="1016" y="44" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="1104" y="44" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="1192" y="44" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="884" y="88" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="972" y="88" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="1060" y="88" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="1148" y="88" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="928" y="132" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="1016" y="132" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="1104" y="132" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="1192" y="132" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="884" y="176" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="972" y="176" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="1060" y="176" width="44" height="44" fill="#1f5fa8" opacity="0.08"/><rect x="1148" y="176" width="44" height="44" fill="#1f5fa8" opacity="0.08"/>
+
+<g font-family="Segoe UI, system-ui, sans-serif">
+<text x="66" y="104" font-size="52" font-weight="700" fill="#16202c">Is my chess rating</text>
+<text x="66" y="162" font-size="52" font-weight="700" fill="#16202c">calibrated against me?</text>
+
+<text x="300" y="266" font-size="78" fill="#1f5fa8" opacity="0.92">&#9822;</text>
+<text x="372" y="266" font-size="78" fill="#a8431f" opacity="0.92">&#9819;</text>
+<polyline fill="none" stroke="#a8431f" stroke-width="4" points="66,283.73 69.17,283.46 72.33,283.17 75.5,282.84 78.67,282.47 81.83,282.06 85,281.61 88.17,281.11 91.33,280.55 94.5,279.94 97.67,279.27 100.83,278.53 104,277.73 107.17,276.84 110.33,275.88 113.5,274.83 116.67,273.69 119.83,272.46 123,271.14 126.17,269.73 129.33,268.22 132.5,266.62 135.67,264.93 138.83,263.15 142,261.29 145.17,259.36 148.33,257.37 151.5,255.33 154.67,253.24 157.83,251.13 161,249 164.17,246.87 167.33,244.76 170.5,242.67 173.67,240.63 176.83,238.64 180,236.71 183.17,234.85 186.33,233.07 189.5,231.38 192.67,229.78 195.83,228.27 199,226.86 202.17,225.54 205.33,224.31 208.5,223.17 211.67,222.12 214.83,221.16 218,220.27 221.17,219.47 224.33,218.73 227.5,218.06 230.67,217.45 233.83,216.89 237,216.39 240.17,215.94 243.33,215.53 246.5,215.16 249.67,214.83 252.83,214.54 256,214.27 "/>
+<line x1="66" y1="286" x2="256" y2="286" stroke="#ced6de" stroke-width="2"/>
+<text x="66" y="312" font-size="19" fill="#4a5968">P(win) = &#963;( ln10 &#215; gap / s )</text>
+
+<text x="66" y="372" font-size="26" fill="#4a5968">On 29 games the model never saw:</text>
+<text x="66" y="444" font-size="60" font-weight="700" fill="#1f5fa8">49.5%</text>
+<text x="246" y="444" font-size="26" fill="#4a5968">predicted</text>
+<text x="66" y="518" font-size="60" font-weight="700" fill="#a8431f">48.3%</text>
+<text x="246" y="518" font-size="26" fill="#4a5968">actually scored</text>
+<text x="66" y="582" font-size="30" font-weight="600" fill="#16202c">About calibrated &#8212; and Elo&#8217;s 400</text>
+<text x="66" y="620" font-size="30" font-weight="600" fill="#16202c">fits me fine.</text>
+
+<text x="646" y="274" font-size="22" font-weight="600" fill="#1f5fa8">&#9679;&#160; what the rating predicted</text>
+<text x="646" y="308" font-size="22" font-weight="600" fill="#a8431f">&#9679;&#160; what I actually scored</text>
+<line x1="646" y1="600" x2="1212" y2="600" stroke="#ced6de" stroke-width="1.5"/><text x="634" y="607" text-anchor="end" font-size="20" fill="#4a5968">0.00</text><line x1="646" y1="533" x2="1212" y2="533" stroke="#ced6de" stroke-width="1.5"/><text x="634" y="540" text-anchor="end" font-size="20" fill="#4a5968">0.25</text><line x1="646" y1="466" x2="1212" y2="466" stroke="#ced6de" stroke-width="1.5"/><text x="634" y="473" text-anchor="end" font-size="20" fill="#4a5968">0.50</text><line x1="646" y1="399" x2="1212" y2="399" stroke="#ced6de" stroke-width="1.5"/><text x="634" y="406" text-anchor="end" font-size="20" fill="#4a5968">0.75</text><line x1="646" y1="332" x2="1212" y2="332" stroke="#ced6de" stroke-width="1.5"/><text x="634" y="339" text-anchor="end" font-size="20" fill="#4a5968">1.00</text><polyline fill="none" stroke="#1f5fa8" stroke-width="5" stroke-linejoin="round" points="699.65,495.09 863.28,472.09 908.88,465.59 978.63,455.57 1158.35,430.75"/><circle cx="699.65" cy="495.09" r="8" fill="#1f5fa8"/><circle cx="863.28" cy="472.09" r="8" fill="#1f5fa8"/><circle cx="908.88" cy="465.59" r="8" fill="#1f5fa8"/><circle cx="978.63" cy="455.57" r="8" fill="#1f5fa8"/><circle cx="1158.35" cy="430.75" r="8" fill="#1f5fa8"/><polyline fill="none" stroke="#a8431f" stroke-width="5" stroke-linejoin="round" points="699.65,546.4 863.28,457.07 908.88,457.07 978.63,439.2 1158.35,415.75"/><circle cx="699.65" cy="546.4" r="8" fill="#a8431f"/><circle cx="863.28" cy="457.07" r="8" fill="#a8431f"/><circle cx="908.88" cy="457.07" r="8" fill="#a8431f"/><circle cx="978.63" cy="439.2" r="8" fill="#a8431f"/><circle cx="1158.35" cy="415.75" r="8" fill="#a8431f"/><text x="646" y="634" font-size="21" fill="#4a5968">underdog</text><text x="1212" y="634" text-anchor="end" font-size="21" fill="#4a5968">favourite</text><text x="929" y="634" text-anchor="middle" font-size="21" fill="#4a5968">rating gap</text>
+
+<text x="66" y="676" font-size="20" fill="#4a5968">Kyl Justin Perez &#183; Probability for AI, Fall 2026 &#183; 146 rated rapid games, one parameter, one locked test set</text>
+</g>
+</svg>

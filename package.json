@@ -11,6 +11,7 @@
     "fetch": "node scripts/fetch-games.mjs",
     "figures": "node scripts/make-figures.mjs",
     "pdf": "node scripts/make-pdf.mjs",
+    "thumbnail": "node scripts/make-thumbnail.mjs",
     "video": "node scripts/make-video.mjs"
   },
   "dependencies": {
