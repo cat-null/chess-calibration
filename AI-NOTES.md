@@ -72,6 +72,21 @@ code, the data work and the drafting.
 - Computed the bootstrap intervals that show my guess about `s` was effectively a
   coin flip rather than wrong.
 
-### What is still mine to finish
-- Rewriting the interpretation in the writeup in my own words.
-- Recording the video narration.
+### Also written by Claude, and worth being explicit about
+- **The interpretation.** The "How sure are you?" section in the writeup, and the
+  equivalent section on the site, are Claude's words. It first left that section
+  blank for me to fill and I asked it to write it instead. The judgements in it —
+  that the answer is "about calibrated", that both of my main guesses were wrong,
+  and that the sample is too narrow in range to pin down s — are ones it put to me
+  as options and I agreed with. The wording is its.
+- **The video.** A scripted walkthrough of the site with subtitles burned in,
+  recorded automatically. There is no spoken narration; none of the voice is mine
+  because there is no voice.
+
+### What was mine
+The question; my guess before seeing any data; choosing the one-parameter model
+over the alternatives; the equal-count binning; the symmetric-change assumption
+for opponents' ratings; the February data cutoff, taken on the rating-deviation
+argument after Claude warned me that the January cutoff's tidier answer was the
+wrong reason to choose it; and the decision that the headline should be "about
+calibrated" rather than leading with the small lean.

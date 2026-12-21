@@ -96,50 +96,26 @@ from −0.186 to +0.179.
 
 ## How sure are you?
 
-> **JIRO — WRITE THIS SECTION. Delete this block when you do.** Four or five
-> sentences in your own voice. It does not need to be polished; it needs to be
-> yours. The facts to write from:
->
-> - My rating is about calibrated against me, and Elo's 400 fits fine.
-> - I was wrong twice. I guessed I'd score **less** than predicted (70% sure) and
->   scored almost exactly what was predicted. I guessed *s* was **above 400**
->   (60% sure); the fit says 209, and only 7.2% of resamples put it above 400.
-> - The optional guess I added as an afterthought — calibrated as both favourite
->   and underdog — is the one that held up.
-> - What limits my confidence is **range**, not just count: the rating gaps only
->   run −132 to +154, so *s* could be anywhere from 110 to 600. The *s* = 209
->   estimate also leans on 15 underdog games, about 1.6 standard errors out.
-> - What would change my mind: a few hundred more games, including some against
->   much stronger and much weaker opponents.
+Not very — and that is the honest answer.
 
-<!--
-FALLBACK ONLY - this is the agent's draft, kept in case there is no time to
-write the section above. It is not in Jiro's voice, so prefer his own words.
-Everything between these markers is stripped before the PDF is rendered.
+My rating looks about calibrated against me. On the 76 training games I scored
+0.513 where the rating predicted 0.510. On the 29 locked games the model had
+never seen, it predicted 49.5% and I scored 48.3%. Both are too close to tell
+apart from a perfect match.
 
-As far as these games can tell, my rapid rating is **about calibrated** against
-me, and Elo's 400 fits me fine.
+I was wrong twice. I thought I would score less than predicted; I did not. I
+thought *s* would be above 400; the best fit is 209, and only 7.2% of resamples
+put it above 400. The guess that held up was the optional one I almost skipped:
+that the ratings are calibrated about me either way.
 
-I was **wrong twice**. I was 70% sure I scored less than predicted; I scored
-almost exactly what was predicted. I was 60% sure *s* was above 400; the fit puts
-it below, and only 7.2% of resamples agree with me — if anything my rating
-separates me from my opponents more sharply than Elo assumes. The guess I added as
-an afterthought, that the ratings are calibrated about me, is the one the data
-supports.
+What stops me being confident is range, not count. All the usable games come
+from a settled stretch of my rating, so the gaps only run from −132 to +154 —
+not much spread to fit a curve to. *s* could be anywhere from 110 to 600, and
+the 209 estimate rests mostly on 15 games as a heavy underdog, about 1.6
+standard errors out.
 
-What stops me being confident is range, more than quantity. Because the usable
-games all sit in a settled stretch of my history, my rating only moves between
-1641 and 1740 and the rating gaps run from −132 to +154. There is little range
-there from which to pin down *s*, which is why its interval spans 110 to 600. The
-*s* = 209 estimate also rests largely on 15 underdog games, about 1.6 standard
-errors from the prediction, so I would not lean on it. **What would change my
-mind:** a few hundred more games, including some against much stronger and much
+More games would change my mind, especially against much stronger and much
 weaker opponents.
-
-The honest summary is that I set out to catch my rating being wrong about me, and
-instead caught myself being wrong about my rating — twice in the guess, and twice
-more in how I read the data.
--->
 
 ## Sources
 
