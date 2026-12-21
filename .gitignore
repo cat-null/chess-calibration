@@ -4,3 +4,5 @@ dist
 .claude/SESSION_LOG.md
 writeup/writeup.html
 thumbnail/thumbnail.html
+video/.raw/
+video/final.webm
