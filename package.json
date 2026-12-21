@@ -10,7 +10,8 @@
     "check": "node tools/check.mjs",
     "fetch": "node scripts/fetch-games.mjs",
     "figures": "node scripts/make-figures.mjs",
-    "pdf": "node scripts/make-pdf.mjs"
+    "pdf": "node scripts/make-pdf.mjs",
+    "video": "node scripts/make-video.mjs"
   },
   "dependencies": {
     "katex": "0.15.6",
